@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My library</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <img src="/image/Library Studio logo.png" alt="" />
+        <span>Library Studio</span>
+      </a>
+      <nav id="nav"></nav>
+    </header>
+    <main>
+      <div id="dashboard" hidden>
+        <h1>My library</h1>
+        <h2>Bought books</h2>
+        <ul id="owned"></ul>
+        <h2>Current loans</h2>
+        <ul id="active"></ul>
+        <h2>Continue reading</h2>
+        <ul id="resume"></ul>
+        <h2>Wishlist</h2>
+        <ul id="wishlist"></ul>
+        <h2>Past loans</h2>
+        <ul id="past"></ul>
+        <section id="account">
+          <form id="passwordForm" class="panel">
+            <h2>Account</h2>
+            <p id="who"></p>
+            <label id="currentRow"
+              >Current password<input
+                name="currentPassword"
+                type="password"
+                autocomplete="current-password" /></label
+            ><label
+              >New password (8 characters or more)<input
+                name="newPassword"
+                type="password"
+                minlength="8"
+                maxlength="72"
+                required
+                autocomplete="new-password" /></label
+            ><button>Save password</button
+            ><button type="button" id="logout" class="quiet">Log out</button>
+          </form>
+        </section>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

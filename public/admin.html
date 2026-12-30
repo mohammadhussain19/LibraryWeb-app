@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <img src="/image/Library Studio logo.png" alt="" />
+        <span>Library Studio</span>
+      </a>
+      <nav id="nav"></nav>
+    </header>
+    <main>
+      <div id="admin" hidden>
+        <h1>Manage the library</h1>
+        <form id="bookForm" class="panel admin-form">
+          <h2 id="formTitle">Add a book</h2>
+          <label>Title<input name="title" required /></label
+          ><label>Author<input name="author" required /></label
+          ><label>Category<input name="category" /></label
+          ><label class="wide-field"
+            >Synopsis<textarea name="synopsis" rows="3"></textarea></label
+          ><label
+            >Price (US$)<input
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+              required /></label
+          ><label
+            >Borrow fee (US$)<input
+              name="fee"
+              type="number"
+              min="0"
+              step="0.01"
+              required /></label
+          ><label
+            >Total copies<input
+              name="totalCopies"
+              type="number"
+              min="0"
+              step="1"
+              required /></label
+          ><label
+            >Cover image<input
+              name="cover"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp" /></label
+          ><label
+            >EPUB file<input name="epub" type="file" accept=".epub" /></label
+          ><div class="form-actions">
+            <button>Save book</button>
+            <button type="reset" class="quiet">Clear form</button>
+          </div>
+        </form>
+        <h2>Books</h2>
+        <ul id="books"></ul>
+        <h2>Loans</h2>
+        <ul id="loans"></ul>
+        <h2>Users</h2>
+        <ul id="users"></ul>
+      </div>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

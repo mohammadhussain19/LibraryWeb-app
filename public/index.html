@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalog</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <img src="/image/Library Studio logo.png" alt="" />
+        <span>Library Studio</span>
+      </a>
+      <nav id="nav"></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Digital collection</p>
+        <h1>Explore the library</h1>
+        <p>
+          Discover timeless stories, browse the collection, and keep your next
+          read close at hand.
+        </p>
+      </section>
+      <h2>Collection</h2>
+      <div class="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search titles or authors"
+          aria-label="Search"
+        /><select id="category" aria-label="Category">
+          <option value="">All categories</option></select
+        ><select id="available" aria-label="Availability">
+          <option value="">Any availability</option>
+          <option value="true">Available now</option>
+        </select>
+      </div>
+      <div id="books" class="shelf"></div>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/catalog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+import { Router } from "express";
+import * as c from "../controllers/borrowController.js";
+import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
+const r = Router();
+r.use(requireAuth);
+r.get("/", c.mine);
+r.get("/all", requireRole("admin"), c.all);
+r.post("/:bookId", c.borrow);
+r.post("/:id/return", c.giveBack);
+export default r;

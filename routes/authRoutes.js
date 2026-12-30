@@ -1,0 +1,18 @@
+import { Router } from "express";
+import * as c from "../controllers/authController.js";
+import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
+import { authLimiter } from "../middleware/rateLimitMiddleware.js";
+const r = Router();
+r.post("/register", authLimiter, c.register);
+r.post("/login", authLimiter, c.login);
+r.post("/logout", c.logout);
+r.get("/me", requireAuth, c.me);
+r.get("/library", requireAuth, c.library);
+r.post("/forgot-password", authLimiter, c.resetStub);
+r.post("/reset-password", authLimiter, c.resetStub);
+r.get("/users", requireAuth, requireRole("admin"), c.users);
+r.get("/account", requireAuth, c.account);
+r.post("/change-password", authLimiter, requireAuth, c.changePassword);
+r.get("/google", authLimiter, c.googleStart);
+r.get("/google/callback", authLimiter, c.googleCallback);
+export default r;
